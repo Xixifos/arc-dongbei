@@ -1,0 +1,4 @@
+# 每行：镜头编号  图像生成工具得到的关键帧路径（本地文件，不要提交）
+# 复制为本目录的 keyframe_map.txt 后再填写。
+s01 /path/to/generated/s01.png
+s02 /path/to/generated/s02.png

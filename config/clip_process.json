@@ -1,0 +1,46 @@
+{
+ "s24": {
+  "speed": 2.4
+ },
+ "s05": {
+  "speed": 1.2,
+  "sky_lock": true,
+  "sky_margin": 4
+ },
+ "s31": {
+  "speed": 1.0
+ },
+ "s33": {
+  "speed": 2.0,
+  "sky_lock": true,
+  "no_relock": true
+ },
+ "s27": {
+  "no_relock": true,
+  "sky_lock": true,
+  "sky_margin": 2
+ },
+ "s22": {
+  "no_relock": true,
+  "speed": 1.0
+ },
+ "s06": {
+  "speed": 1.0
+ },
+ "s11": {
+  "speed": 1.0
+ },
+ "s16": {
+  "speed": 1.0
+ },
+ "s26": {
+  "speed": 1.0
+ },
+ "s10": {
+  "speed": 1.0
+ },
+ "s28": {
+  "speed": 3.0,
+  "offset": 10
+ }
+}

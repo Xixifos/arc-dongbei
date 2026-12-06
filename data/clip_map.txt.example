@@ -1,0 +1,4 @@
+# 每行：镜头编号  图生视频得到的短片路径（本地文件，不要提交）
+# 复制为本目录的 clip_map.txt 后再填写。
+s01 /path/to/generated/s01.mp4
+s02 /path/to/generated/s02.mp4

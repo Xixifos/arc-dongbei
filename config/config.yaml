@@ -1,0 +1,132 @@
+# 《弧线东北》项目配置。改成自己的片子时，优先改这个文件和 config/shots.json。
+# 路径均相对仓库根目录，也可用环境变量 ARC_DONGBEI_ROOT 指定根目录。
+
+project:
+  title: 弧线东北
+  title_en: NORTHEAST CHINA
+  credit: Xixifos
+  fps: 24
+  width: 1920
+  height: 1080
+
+paths:
+  audio: audio/base.wav
+  shots: config/shots.json
+  arc_template: config/arc_template.json
+  clip_map: data/clip_map.txt
+  clip_cfg: config/clip_process.json
+  keyframes_dir: data/keyframes
+  keyframe_map: data/keyframe_map.txt
+  clips_proc: data/proc
+  work_qc: work/qc
+  output_dir: output
+  samples_dir: data/samples
+  samples_raw: data/samples/raw
+  mix_dir: output/bgm
+  template_dir: data/templates
+  cuts_raw: work/cuts_raw.json
+
+# 统一圆弧。验收阈值见下方 accept。
+# 画布 1920×1080 时，圆心 (960, 1750)、半径 1300，弧顶约 (960, 450)。
+arc:
+  cx: 960
+  cy: 1750
+  R: 1300
+  band: 24
+  text_zone_y: [300, 410]
+  detect:
+    win: 300          # 沿模板法向的搜索窗口（像素）
+    sig: 220.0
+    step: 8
+    x_range: [40, 1881]
+    select_x: [100, 1820]
+  fit:
+    r_min: 700
+    r_max: 3500
+    cx_slack: 400
+  align:
+    k_min: 0.88
+    k_max: 1.30
+  accept:
+    tol_crest_px: 30
+    tol_median_px: 30
+    tol_R_ratio: [0.8, 1.3]
+  skip_align:
+    s27: 肉眼判定已贴合（检测器误吸附内侧缝线）
+
+# 图生视频之后的变速、裁切、逐帧复锁。
+process:
+  pool_workers: 6
+  default_speed_cap: 2.2
+  relock_jump_px: 25      # 超过此偏差视为检测跳变，改用邻帧插值
+  relock_clip_px: 20
+  relock_smooth: 5
+  relock_apply_px: 1.5    # 小于此值不warp
+  local_motion_min: 0.01  # 抵消全局变换后，弧外变化像素比例下限
+  gray_diff: 18
+  ffmpeg_crf: 12
+
+# 个别镜头的左右下边缘修补（生成图偶发黑边时用）。键为镜头编号 sNN。
+edge_fix:
+  s36: {b: 54, l: 41}
+  s33: {b: 58, l: 35, r: 57}
+  s05: {b: 72, r: 50}
+  s34: {l: 27, r: 27}
+  s11: {l: 21, r: 15}
+  s03: {b: 15}
+  s26: {l: 15, r: 9}
+  s08: {l: 15, r: 15}
+
+# 标题、词卡、片尾淡出。时刻以帧计（24 fps）。
+subtitle:
+  fonts:
+    en:
+      - /usr/share/fonts/truetype/sand-box/google/Tinos/Tinos-Regular.ttf
+      - /usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf
+      - /usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf
+    cjk:
+      - /usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc
+    cjk_bold:
+      - /usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc
+    cjk_index: 2          # Noto CJK TTC 中简体索引，按本机字体调整
+  crest_y: 450
+  baseline: 438           # 前三张词卡的 typographic 基线（弧顶上方约 12px）
+  title:
+    text: 弧线东北
+    text_en: NORTHEAST  CHINA
+    credit: Xixifos
+    start_frame: 12       # 0.5 s
+    end_frame: 53         # 约 2.2 s
+    title_size: 104
+    en_size: 34
+    credit_size: 42
+  # 前三张词卡可缓放：h0/w0 为出现时墨迹高/宽，h1/w1 为结束时。基线固定。
+  cards:
+    - {a: 279, b: 328, text: "There’s", h0: 52, h1: 68, w0: 222, w1: 340}
+    - {a: 328, b: 376, text: "more to", h0: 58, h1: 79, w0: 368, w1: 465}
+    - {a: 376, b: 477, text: "discover", h0: 118, h1: 143, w0: 571, w1: 838}
+  # 末张词卡出现后完全固定，不再放大或位移。
+  last_card:
+    start_frame: 477
+    en: Northeast China
+    zh: 中国东北
+    en_h: 62
+    zh_h: 44
+    en_baseline: 382
+    zh_baseline: 434
+    color: [40, 40, 44]
+    shadow: [255, 255, 255, 90]
+  # 第 16 镜天空偏亮，强制深色字。镜头序号从 0 计。
+  force_dark_shots: [15]
+  fade:
+    start_frame: 567      # 约最后 10 帧淡出到黑
+    end_frame: 577
+  mux_duration_s: 24.041667
+  video_crf: 14
+  audio_bitrate: 320k
+
+bgm:
+  sr: 44100
+  mix_name: mix_orig_plus_v1
+  drumonly_name: mix_orig_plus_drumonly
+  snap_window_ms: 30      # 叠加乐器起音可吸附到乐曲打击瞬态的窗口
